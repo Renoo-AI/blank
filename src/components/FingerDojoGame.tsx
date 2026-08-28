@@ -116,7 +116,6 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
       setTotalKeys((tk) => tk + 1);
 
       if (pressedChar === expectedChar || (expectedChar === ' ' && e.code === 'Space')) {
-        // Correct Keypress
         audioCoach.playKeyPressSound(true);
         setCorrectKeys((ck) => ck + 1);
         setScore((s) => s + 10);
@@ -129,7 +128,6 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
         });
 
         if (currentIndex + 1 >= currentDrill.targetText.length) {
-          // Drill Completed!
           setIsCompleted(true);
           setIsPlaying(false);
           audioCoach.coachLevelWin();
@@ -138,7 +136,6 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
           setCurrentIndex((idx) => idx + 1);
         }
       } else {
-        // Wrong Keypress
         audioCoach.playKeyPressSound(false);
         setStreak(0);
         const info = getCharKeyInfo(expectedChar);
@@ -152,7 +149,6 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPlaying, isCompleted, currentIndex, currentDrill]);
 
-  // Update Stats
   useEffect(() => {
     const timeElapsedMinutes = (Date.now() - startTimeRef.current) / 60000 || 0.01;
     const wpm = Math.round(correctKeys / 5 / timeElapsedMinutes) || 0;
@@ -164,7 +160,7 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-5xl mx-auto px-2">
       {/* Drill Selector Tabs */}
-      <div className="flex flex-wrap justify-center gap-2 w-full max-w-3xl">
+      <div className="flex flex-wrap justify-center gap-1 w-full max-w-3xl">
         {drills.map((d, index) => (
           <button
             key={d.id}
@@ -173,10 +169,10 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
               setIsPlaying(false);
               setIsCompleted(false);
             }}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
+            className={`px-4 py-2 text-xs font-mono border transition-colors ${
               selectedDrillIndex === index
-                ? 'bg-indigo-600 text-white border-indigo-400 shadow-md scale-105'
-                : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#162B4D] text-[#EDE8DF] border-[#EDE8DF] font-bold'
+                : 'bg-[#12151A] text-[#C8C0B2] border-[#C8C0B2]/20 hover:text-[#EDE8DF]'
             }`}
           >
             {d.titleAr}
@@ -184,59 +180,59 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
         ))}
       </div>
 
-      {/* Main Practice Text Arena */}
-      <div className="relative w-full max-w-4xl min-h-[160px] bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-2xl">
+      {/* Main Practice Arena */}
+      <div className="relative w-full max-w-4xl min-h-[160px] bg-[#12151A] border border-[#C8C0B2]/30 p-6 flex flex-col justify-between">
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-indigo-400" />
-            <h3 className="text-sm font-bold text-white">{currentDrill.titleAr}</h3>
+            <Flame className="w-4 h-4 text-[#EDE8DF]" />
+            <h3 className="text-sm font-mono font-bold text-[#EDE8DF]">{currentDrill.titleAr}</h3>
           </div>
-          <span className="text-xs text-slate-400">{currentDrill.descriptionAr}</span>
+          <span className="text-xs text-[#C8C0B2]">{currentDrill.descriptionAr}</span>
         </div>
 
-        {/* Target Text Characters */}
-        <div className="flex flex-wrap items-center justify-center gap-1 font-mono text-xl md:text-2xl py-4 bg-slate-900/70 border border-slate-800/80 rounded-xl px-4 min-h-[80px]">
+        {/* Target Text */}
+        <div className="flex flex-wrap items-center justify-center gap-1 font-mono text-xl md:text-2xl py-6 bg-[#162B4D]/30 border border-[#C8C0B2]/20 px-4 min-h-[80px]">
           {currentDrill.targetText.split('').map((char, index) => {
-            let stateStyle = 'text-slate-500';
+            let stateStyle = 'text-[#C8C0B2]/50';
             if (index < currentIndex) {
-              stateStyle = 'text-emerald-400 font-bold';
+              stateStyle = 'text-[#EDE8DF] font-bold';
             } else if (index === currentIndex && isPlaying) {
-              stateStyle = 'bg-indigo-600 text-white px-1.5 py-0.5 rounded shadow-lg animate-pulse ring-2 ring-indigo-400';
+              stateStyle = 'bg-[#EDE8DF] text-[#162B4D] px-1 font-bold';
             }
 
             return (
-              <span key={index} className={`transition-all ${stateStyle}`}>
+              <span key={index} className={`transition-colors ${stateStyle}`}>
                 {char === ' ' ? '␣' : char}
               </span>
             );
           })}
         </div>
 
-        {/* Play / Completion Overlay */}
+        {/* Overlay */}
         {(!isPlaying || isCompleted) && (
-          <div className="absolute inset-0 z-20 bg-slate-950/80 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center">
+          <div className="absolute inset-0 z-20 bg-[#12151A]/95 flex flex-col items-center justify-center p-6 text-center border border-[#C8C0B2]/30">
             {isCompleted ? (
               <>
-                <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-2 animate-bounce" />
-                <h3 className="text-2xl font-bold text-white mb-1">أتقنت التمرين بنجاح!</h3>
-                <p className="text-xs text-slate-300 mb-4">
+                <CheckCircle2 className="w-10 h-10 text-[#EDE8DF] mb-2" />
+                <h3 className="text-xl font-mono font-bold text-[#EDE8DF] mb-1 uppercase tracking-wide">أتقنت التمرين بنجاح</h3>
+                <p className="text-xs text-[#C8C0B2] font-mono mb-6">
                   واصل التمرن لتزيد من سرعة أصابعك ودقتها على لوحة AZERTY.
                 </p>
                 <button
                   onClick={startDrill}
-                  className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold rounded-xl shadow-lg transition"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#E2DCD0] transition"
                 >
                   <RotateCcw className="w-4 h-4" /> إعادة التمرين
                 </button>
               </>
             ) : (
               <>
-                <Sparkles className="w-10 h-10 text-indigo-400 mb-2" />
-                <h3 className="text-xl font-bold text-white mb-1">{currentDrill.titleAr}</h3>
-                <p className="text-xs text-slate-400 max-w-md mb-4">{currentDrill.descriptionAr}</p>
+                <Sparkles className="w-8 h-8 text-[#EDE8DF] mb-2" />
+                <h3 className="text-lg font-mono font-bold text-[#EDE8DF] mb-1 uppercase tracking-wide">{currentDrill.titleAr}</h3>
+                <p className="text-xs text-[#C8C0B2] max-w-md mb-6">{currentDrill.descriptionAr}</p>
                 <button
                   onClick={startDrill}
-                  className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold rounded-xl shadow-lg transition transform hover:scale-105"
+                  className="flex items-center gap-2 px-8 py-3 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#E2DCD0] transition"
                 >
                   <Play className="w-4 h-4 fill-current" /> ابدأ التمرين
                 </button>
@@ -246,12 +242,10 @@ export const FingerDojoGame: React.FC<FingerDojoGameProps> = ({ lang, onUpdateSt
         )}
       </div>
 
-      {/* Dynamic Visual Keyboard */}
       <AZERTYKeyboard activeChar={isPlaying ? activeChar : undefined} pressedKey={pressedKey} />
 
-      {/* Arabic Coach Voice Guidance Box */}
       {isPlaying && activeChar && (
-        <div className="w-full bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-indigo-300 font-medium">
+        <div className="w-full bg-[#162B4D]/30 border border-[#C8C0B2]/20 p-2.5 text-center text-xs text-[#E2DCD0] font-mono">
           💡 {getArabicFingerInstruction(activeChar)}
         </div>
       )}

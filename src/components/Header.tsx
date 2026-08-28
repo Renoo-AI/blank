@@ -26,29 +26,29 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSoundFx,
 }) => {
   return (
-    <header className="w-full bg-slate-900/80 border-b border-slate-800 backdrop-blur sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-        {/* Title / Logo */}
+    <header className="w-full bg-[#162B4D] border-b border-[#C8C0B2]/30 sticky top-0 z-50 text-[#EDE8DF]">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        {/* Title / Logo - Structural Editorial */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-550/30">
+          <div className="w-9 h-9 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold flex items-center justify-center text-sm tracking-wider">
             AZ
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white tracking-tight flex items-center gap-2 m-0">
-              أزيرتي تاتش <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 font-mono">AZERTY Touch</span>
+            <h1 className="text-base font-bold text-[#EDE8DF] tracking-wide flex items-center gap-2 m-0 uppercase font-mono">
+              أزيرتي تاتش <span className="text-[10px] px-2 py-0.5 border border-[#C8C0B2]/40 text-[#C8C0B2]">AZERTY TOUCH</span>
             </h1>
-            <p className="text-xs text-slate-400">تدرّب على الكتابة دون النظر مع مدرب صوتي عربي</p>
+            <p className="text-xs text-[#C8C0B2]">كتابة دون النظر — مدرب صوتي عربي</p>
           </div>
         </div>
 
         {/* Game Mode Selector Tabs */}
-        <div className="flex items-center p-1 bg-slate-950/70 border border-slate-800 rounded-xl">
+        <div className="flex items-center border border-[#C8C0B2]/30 p-0.5 bg-[#12151A]">
           <button
             onClick={() => onSelectMode('space')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider transition-colors ${
               currentMode === 'space'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[#162B4D] text-[#EDE8DF] font-bold border-b-2 border-[#EDE8DF]'
+                : 'text-[#C8C0B2] hover:text-[#EDE8DF]'
             }`}
           >
             <Shield className="w-3.5 h-3.5" />
@@ -56,10 +56,10 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={() => onSelectMode('dojo')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider transition-colors ${
               currentMode === 'dojo'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[#162B4D] text-[#EDE8DF] font-bold border-b-2 border-[#EDE8DF]'
+                : 'text-[#C8C0B2] hover:text-[#EDE8DF]'
             }`}
           >
             <Flame className="w-3.5 h-3.5" />
@@ -67,10 +67,10 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={() => onSelectMode('boss')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider transition-colors ${
               currentMode === 'boss'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[#162B4D] text-[#EDE8DF] font-bold border-b-2 border-[#EDE8DF]'
+                : 'text-[#C8C0B2] hover:text-[#EDE8DF]'
             }`}
           >
             <Gamepad2 className="w-3.5 h-3.5" />
@@ -79,22 +79,22 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Language & Sound Toggles */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {/* Target Language Switcher */}
-          <div className="flex items-center bg-slate-950/70 border border-slate-800 rounded-lg p-0.5 text-xs">
-            <Globe className="w-3.5 h-3.5 text-slate-400 ml-1.5 mr-0.5" />
+          <div className="flex items-center border border-[#C8C0B2]/30 p-0.5 bg-[#12151A] text-xs font-mono">
+            <Globe className="w-3.5 h-3.5 text-[#C8C0B2] ml-1.5 mr-0.5" />
             <button
               onClick={() => onSelectLang('en')}
-              className={`px-2 py-1 rounded font-mono transition ${
-                lang === 'en' ? 'bg-indigo-500/30 text-indigo-300 font-bold' : 'text-slate-400'
+              className={`px-2 py-0.5 transition ${
+                lang === 'en' ? 'bg-[#EDE8DF] text-[#162B4D] font-bold' : 'text-[#C8C0B2]'
               }`}
             >
               ENG
             </button>
             <button
               onClick={() => onSelectLang('fr')}
-              className={`px-2 py-1 rounded font-mono transition ${
-                lang === 'fr' ? 'bg-indigo-500/30 text-indigo-300 font-bold' : 'text-slate-400'
+              className={`px-2 py-0.5 transition ${
+                lang === 'fr' ? 'bg-[#EDE8DF] text-[#162B4D] font-bold' : 'text-[#C8C0B2]'
               }`}
             >
               FRA
@@ -105,10 +105,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onToggleVoice}
             title="المدرب الصوتي العربي"
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border transition ${
+            className={`flex items-center gap-1.5 px-3 py-1 text-xs font-mono border transition ${
               voiceEnabled
-                ? 'bg-emerald-950/50 text-emerald-400 border-emerald-500/40'
-                : 'bg-slate-800 text-slate-500 border-slate-700'
+                ? 'bg-[#162B4D] text-[#EDE8DF] border-[#EDE8DF]'
+                : 'bg-[#12151A] text-[#C8C0B2] border-[#C8C0B2]/30'
             }`}
           >
             {voiceEnabled ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
@@ -119,10 +119,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onToggleSoundFx}
             title="المؤثرات الصوتية"
-            className={`p-1.5 rounded-lg border text-xs transition ${
+            className={`p-1.5 border transition ${
               soundFxEnabled
-                ? 'bg-indigo-950/50 text-indigo-400 border-indigo-500/40'
-                : 'bg-slate-800 text-slate-500 border-slate-700'
+                ? 'bg-[#162B4D] text-[#EDE8DF] border-[#EDE8DF]'
+                : 'bg-[#12151A] text-[#C8C0B2] border-[#C8C0B2]/30'
             }`}
           >
             {soundFxEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}

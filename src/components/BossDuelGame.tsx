@@ -57,12 +57,10 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
     audioCoach.speakArabic('بدأت معركة الساحر! اكتب التعاويذ بسرعة قبل أن يهاجمك الساحر الشريرة!');
   };
 
-  // Boss Attack Timer Loop
   useEffect(() => {
     if (!isPlaying || gameOver || victory) return;
 
     const interval = setInterval(() => {
-      // Boss launches an attack every 4 seconds
       setBossAttacking(true);
       audioCoach.playExplosionSound();
       setPlayerHp((hp) => {
@@ -80,7 +78,6 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
     return () => clearInterval(interval);
   }, [isPlaying, gameOver, victory]);
 
-  // Handle Typing Input
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isPlaying || gameOver || victory) return;
@@ -95,7 +92,6 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
       setTotalKeys((tk) => tk + 1);
 
       if (pressedChar.toLowerCase() === expectedChar.toLowerCase()) {
-        // Correct Char
         audioCoach.playSpellCastSound();
         setCorrectKeys((ck) => ck + 1);
         setScore((s) => s + 15);
@@ -108,7 +104,6 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
         });
 
         if (charIndex + 1 >= currentSpell.length) {
-          // Spell completed! Attack Boss
           audioCoach.playLaserSound();
           setBossHp((bhp) => {
             const nextBhp = Math.max(0, bhp - 20);
@@ -126,7 +121,6 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
           setCharIndex((ci) => ci + 1);
         }
       } else {
-        // Mistake
         audioCoach.playKeyPressSound(false);
         setStreak(0);
         const info = getCharKeyInfo(expectedChar);
@@ -140,7 +134,6 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPlaying, gameOver, victory, currentSpell, charIndex]);
 
-  // Stats Callback
   useEffect(() => {
     const timeElapsedMinutes = (Date.now() - startTimeRef.current) / 60000 || 0.01;
     const wpm = Math.round(correctKeys / 5 / timeElapsedMinutes) || 0;
@@ -151,106 +144,101 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
 
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-5xl mx-auto px-2">
-      {/* Battle Visual Arena */}
-      <div className="relative w-full h-[320px] bg-slate-950 border-2 border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between p-6">
-        {/* Health Bars HUD */}
+      {/* Editorial Structural Arena */}
+      <div className="relative w-full h-[320px] bg-[#12151A] border border-[#C8C0B2]/30 flex flex-col justify-between p-6">
+        {/* Health HUD */}
         <div className="grid grid-cols-2 gap-6 w-full z-10">
-          {/* Player HP */}
-          <div className="flex flex-col gap-1.5 p-3 bg-slate-900/80 border border-slate-800 rounded-xl backdrop-blur">
-            <div className="flex justify-between items-center text-xs font-semibold">
-              <span className="text-emerald-400 flex items-center gap-1"><Shield className="w-4 h-4" /> اللاعب</span>
-              <span className="font-mono text-white">{playerHp}%</span>
+          <div className="flex flex-col gap-1.5 p-3 bg-[#162B4D]/60 border border-[#C8C0B2]/30">
+            <div className="flex justify-between items-center text-xs font-mono">
+              <span className="text-[#EDE8DF] flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> اللاعب</span>
+              <span className="font-bold text-[#EDE8DF]">{playerHp}%</span>
             </div>
-            <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700">
+            <div className="w-full bg-[#12151A] h-2 border border-[#C8C0B2]/20">
               <div
-                className="h-full bg-emerald-500 transition-all duration-300"
+                className="h-full bg-[#EDE8DF] transition-all duration-300"
                 style={{ width: `${playerHp}%` }}
               />
             </div>
           </div>
 
-          {/* Boss HP */}
-          <div className="flex flex-col gap-1.5 p-3 bg-slate-900/80 border border-slate-800 rounded-xl backdrop-blur">
-            <div className="flex justify-between items-center text-xs font-semibold">
-              <span className="text-rose-400 flex items-center gap-1"><Skull className="w-4 h-4" /> الساحر الشرير</span>
-              <span className="font-mono text-white">{bossHp}%</span>
+          <div className="flex flex-col gap-1.5 p-3 bg-[#162B4D]/60 border border-[#C8C0B2]/30">
+            <div className="flex justify-between items-center text-xs font-mono">
+              <span className="text-[#C8C0B2] flex items-center gap-1"><Skull className="w-3.5 h-3.5" /> الساحر الشرير</span>
+              <span className="font-bold text-[#C8C0B2]">{bossHp}%</span>
             </div>
-            <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700">
+            <div className="w-full bg-[#12151A] h-2 border border-[#C8C0B2]/20">
               <div
-                className="h-full bg-rose-500 transition-all duration-300"
+                className="h-full bg-[#C8C0B2] transition-all duration-300"
                 style={{ width: `${bossHp}%` }}
               />
             </div>
           </div>
         </div>
 
-        {/* Characters Battle Ground */}
+        {/* Battle Characters */}
         <div className="relative flex justify-between items-center px-12 z-10 my-auto">
-          {/* Player Wizard */}
           <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400 flex items-center justify-center text-indigo-300 shadow-lg glow-indigo">
-              <Zap className="w-10 h-10 animate-pulse" />
+            <div className="w-14 h-14 bg-[#162B4D] border border-[#EDE8DF] flex items-center justify-center text-[#EDE8DF]">
+              <Zap className="w-8 h-8" />
             </div>
-            <span className="text-xs font-bold text-slate-300 mt-2">البطل</span>
+            <span className="text-xs font-mono font-bold text-[#EDE8DF] mt-2">البطل</span>
           </div>
 
-          {/* Spell Typing Display */}
           <div className="flex flex-col items-center gap-2">
-            <span className="text-xs text-indigo-400 font-semibold flex items-center gap-1">
-              <Swords className="w-4 h-4" /> اكتب التعويذة لإطلاق السحر:
+            <span className="text-xs text-[#C8C0B2] font-mono flex items-center gap-1">
+              <Swords className="w-3.5 h-3.5" /> التعويذة المطلوبة:
             </span>
-            <div className="px-6 py-3 bg-slate-900/90 border-2 border-indigo-500/50 rounded-2xl text-2xl font-mono font-bold shadow-2xl tracking-wider">
-              <span className="text-emerald-400 underline">{currentSpell.slice(0, charIndex)}</span>
-              <span className="text-white">{currentSpell.slice(charIndex)}</span>
+            <div className="px-6 py-2.5 bg-[#162B4D] border border-[#EDE8DF] text-xl font-mono font-bold tracking-wider">
+              <span className="text-[#EDE8DF] underline">{currentSpell.slice(0, charIndex)}</span>
+              <span className="text-[#C8C0B2]">{currentSpell.slice(charIndex)}</span>
             </div>
           </div>
 
-          {/* Boss Enemy */}
-          <div className={`flex flex-col items-center transition-transform ${bossAttacking ? 'scale-125 text-rose-500' : ''}`}>
-            <div className="w-16 h-16 rounded-2xl bg-rose-950/40 border border-rose-500/40 flex items-center justify-center text-rose-400 shadow-lg glow-rose">
-              <Skull className="w-10 h-10" />
+          <div className={`flex flex-col items-center transition-transform ${bossAttacking ? 'scale-110' : ''}`}>
+            <div className="w-14 h-14 bg-[#12151A] border border-[#C8C0B2]/40 flex items-center justify-center text-[#C8C0B2]">
+              <Skull className="w-8 h-8" />
             </div>
-            <span className="text-xs font-bold text-rose-300 mt-2">الساحر</span>
+            <span className="text-xs font-mono font-bold text-[#C8C0B2] mt-2">الساحر</span>
           </div>
         </div>
 
-        {/* Start / End Overlay */}
+        {/* Overlay */}
         {(!isPlaying || gameOver || victory) && (
-          <div className="absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+          <div className="absolute inset-0 z-30 bg-[#12151A]/95 flex flex-col items-center justify-center p-6 text-center border border-[#C8C0B2]/30">
             {victory ? (
               <>
-                <h3 className="text-3xl font-bold text-emerald-400 mb-2">انتصار ساحق! ⚔️</h3>
-                <p className="text-xs text-slate-300 mb-4">لقد هزمت الساحر الشرير باستخدام مهارات الكتابة السريعة على AZERTY!</p>
+                <h3 className="text-2xl font-mono font-bold text-[#EDE8DF] mb-2 uppercase tracking-wide">انتصار ساحق</h3>
+                <p className="text-xs text-[#C8C0B2] font-mono mb-6">لقد هزمت الساحر الشرير باستخدام مهارات الكتابة السريعة على AZERTY!</p>
                 <button
                   onClick={startDuel}
-                  className="flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#E2DCD0] transition"
                 >
                   <RotateCcw className="w-4 h-4" /> معركة جديدة
                 </button>
               </>
             ) : gameOver ? (
               <>
-                <h3 className="text-3xl font-bold text-rose-400 mb-2">هزيمة في المعركة!</h3>
-                <p className="text-xs text-slate-300 mb-4">تمكن الساحر من استهدافك. تدرّب أكثر لرفع سرعة الأصابع!</p>
+                <h3 className="text-2xl font-mono font-bold text-[#EDE8DF] mb-2 uppercase tracking-wide">هزيمة في المعركة</h3>
+                <p className="text-xs text-[#C8C0B2] font-mono mb-6">تدرّب أكثر لرفع سرعة الأصابع على لوحة AZERTY!</p>
                 <button
                   onClick={startDuel}
-                  className="flex items-center gap-2 px-6 py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow-lg transition"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#E2DCD0] transition"
                 >
                   <RotateCcw className="w-4 h-4" /> حاول مرة أخرى
                 </button>
               </>
             ) : (
               <>
-                <Swords className="w-12 h-12 text-indigo-400 mb-2" />
-                <h3 className="text-2xl font-bold text-white mb-2">معركة الساحر أزيرتي</h3>
-                <p className="text-xs text-slate-400 max-w-md mb-6 leading-relaxed">
-                  اكتب الكلمات والتعاويذ بسرعة فائقة لإلحاق الضرر بالساحر قبل أن ينفذ هجماته!
+                <Swords className="w-10 h-10 text-[#EDE8DF] mb-2" />
+                <h3 className="text-xl font-mono font-bold text-[#EDE8DF] mb-2 uppercase tracking-wide">معركة الساحر — AZERTY</h3>
+                <p className="text-xs text-[#C8C0B2] max-w-md mb-6 leading-relaxed">
+                  اكتب التعاويذ بسرعة فائقة لإلحاق الضرر بالساحر قبل أن يشن هجماته.
                 </p>
                 <button
                   onClick={startDuel}
-                  className="flex items-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base rounded-xl shadow-xl transition transform hover:scale-105"
+                  className="flex items-center gap-2 px-8 py-3 bg-[#EDE8DF] text-[#162B4D] font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#E2DCD0] transition"
                 >
-                  <Play className="w-5 h-5 fill-current" /> خوض المعركة الآن
+                  <Play className="w-4 h-4 fill-current" /> خوض المعركة
                 </button>
               </>
             )}
@@ -258,12 +246,10 @@ export const BossDuelGame: React.FC<BossDuelGameProps> = ({ lang, onUpdateStats 
         )}
       </div>
 
-      {/* Dynamic Visual Keyboard */}
       <AZERTYKeyboard activeChar={isPlaying ? activeChar : undefined} pressedKey={pressedKey} />
 
-      {/* Arabic Coach Voice Guidance Box */}
       {isPlaying && activeChar && (
-        <div className="w-full bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-center text-xs text-indigo-300 font-medium">
+        <div className="w-full bg-[#162B4D]/30 border border-[#C8C0B2]/20 p-2.5 text-center text-xs text-[#E2DCD0] font-mono">
           💡 {getArabicFingerInstruction(activeChar)}
         </div>
       )}

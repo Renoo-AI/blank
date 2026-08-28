@@ -10,83 +10,83 @@ export type Finger =
   | 'right-pinky';
 
 export interface KeyInfo {
-  code: string;           // Physical key code e.g. 'KeyQ' for 'A' in AZERTY
-  primaryChar: string;     // Normal char e.g. 'a'
-  shiftChar?: string;      // Shift char e.g. 'A' or '1'
-  display: string;         // Display label on visual keyboard
+  code: string;
+  primaryChar: string;
+  shiftChar?: string;
+  display: string;
   finger: Finger;
-  width?: number;          // Flex width multiplier (default 1)
+  width?: number;
 }
 
 export const FINGER_COLORS: Record<Finger, { bg: string; text: string; border: string; nameAr: string; nameFr: string; nameEn: string }> = {
   'left-pinky': {
-    bg: 'bg-rose-950/60',
-    text: 'text-rose-400',
-    border: 'border-rose-500/50',
+    bg: 'bg-[#1C2330]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#364257]',
     nameAr: 'الخنصر الأيسر',
     nameFr: 'Auriculaire gauche',
     nameEn: 'Left Pinky',
   },
   'left-ring': {
-    bg: 'bg-amber-950/60',
-    text: 'text-amber-400',
-    border: 'border-amber-500/50',
+    bg: 'bg-[#1D2736]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#394961]',
     nameAr: 'البنصر الأيسر',
     nameFr: 'Annulaire gauche',
     nameEn: 'Left Ring',
   },
   'left-middle': {
-    bg: 'bg-emerald-950/60',
-    text: 'text-emerald-400',
-    border: 'border-emerald-500/50',
+    bg: 'bg-[#192A42]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#2C456B]',
     nameAr: 'الوسطى اليسرى',
     nameFr: 'Majeur gauche',
     nameEn: 'Left Middle',
   },
   'left-index': {
-    bg: 'bg-cyan-950/60',
-    text: 'text-cyan-400',
-    border: 'border-cyan-500/50',
+    bg: 'bg-[#162B4D]',
+    text: 'text-[#EDE8DF]',
+    border: 'border-[#274677]',
     nameAr: 'السبابة اليسرى',
     nameFr: 'Index gauche',
     nameEn: 'Left Index',
   },
   'thumb': {
-    bg: 'bg-purple-950/60',
-    text: 'text-purple-400',
-    border: 'border-purple-500/50',
+    bg: 'bg-[#222834]',
+    text: 'text-[#EDE8DF]',
+    border: 'border-[#434F66]',
     nameAr: 'الإبهام',
     nameFr: 'Pouce',
     nameEn: 'Thumb',
   },
   'right-index': {
-    bg: 'bg-blue-950/60',
-    text: 'text-blue-400',
-    border: 'border-blue-500/50',
+    bg: 'bg-[#162B4D]',
+    text: 'text-[#EDE8DF]',
+    border: 'border-[#274677]',
     nameAr: 'السبابة اليمنى',
     nameFr: 'Index droit',
     nameEn: 'Right Index',
   },
   'right-middle': {
-    bg: 'bg-teal-950/60',
-    text: 'text-teal-400',
-    border: 'border-teal-500/50',
+    bg: 'bg-[#192A42]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#2C456B]',
     nameAr: 'الوسطى اليمنى',
     nameFr: 'Majeur droit',
     nameEn: 'Right Middle',
   },
   'right-ring': {
-    bg: 'bg-orange-950/60',
-    text: 'text-orange-400',
-    border: 'border-orange-500/50',
+    bg: 'bg-[#1D2736]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#394961]',
     nameAr: 'البنصر الأيمن',
     nameFr: 'Annulaire droit',
     nameEn: 'Right Ring',
   },
   'right-pinky': {
-    bg: 'bg-fuchsia-950/60',
-    text: 'text-fuchsia-400',
-    border: 'border-fuchsia-500/50',
+    bg: 'bg-[#1C2330]',
+    text: 'text-[#E2DCD0]',
+    border: 'border-[#364257]',
     nameAr: 'الخنصر الأيمن',
     nameFr: 'Auriculaire droit',
     nameEn: 'Right Pinky',
@@ -164,7 +164,6 @@ export const AZERTY_ROWS: KeyInfo[][] = [
   ]
 ];
 
-// Helper to look up key info for a given character
 export function getCharKeyInfo(char: string): KeyInfo | undefined {
   const c = char;
   for (const row of AZERTY_ROWS) {
@@ -181,7 +180,6 @@ export function getCharKeyInfo(char: string): KeyInfo | undefined {
   return undefined;
 }
 
-// Arabic guidance phrase generator for a given target character
 export function getArabicFingerInstruction(char: string): string {
   if (char === ' ') return 'اضغط على زر المسافة بالإبهام';
   const info = getCharKeyInfo(char);
